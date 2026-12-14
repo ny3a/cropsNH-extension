@@ -2,7 +2,7 @@
     {
         "modid": "cropsnhext",
         "name": "CropsNH Extension",
-        "description": "Adds endgame mineral crops to CropsNH: Neutronium, Cosmic Neutronium, Infinity, Draconium, Awakened Draconium and Bedrockium.",
+        "description": "Adds endgame mineral crops to CropsNH: Neutronium, Cosmic Neutronium, Infinity, Infinity Catalyst, Draconium, Awakened Draconium and Bedrockium.",
         "version": "${modVersion}",
         "mcversion": "${minecraftVersion}",
         "url": "",

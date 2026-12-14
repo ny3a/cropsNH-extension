@@ -10,13 +10,6 @@ import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLPostInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 
-/**
- * GTNH extension mod that adds endgame mineral crops to CropsNH
- * (Neutronium, Cosmic Neutronium, Infinity, Draconium, Awakened Draconium, Bedrockium).
- *
- * The crops follow the SpaceFlower template: they grow an intermediate flower item,
- * need the matching material block underneath, and are bred/duplicated in machines.
- */
 @Mod(
     modid = CropsNHExt.MODID,
     name = CropsNHExt.NAME,
@@ -30,7 +23,7 @@ public class CropsNHExt {
 
     @Mod.EventHandler
     public void preInit(FMLPreInitializationEvent event) {
-        CropsNHExtConfig.load(event.getModConfigurationDirectory());
+        CropsNHExtConfig.load(event.getSuggestedConfigurationFile());
     }
 
     @Mod.EventHandler

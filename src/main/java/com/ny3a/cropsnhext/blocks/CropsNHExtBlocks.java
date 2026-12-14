@@ -7,12 +7,11 @@ import cpw.mods.fml.common.registry.GameRegistry;
  */
 public final class CropsNHExtBlocks {
 
-    public static BlockInfinityCatalyst blockInfinityCatalyst;
+    public static final BlockInfinityCatalyst blockInfinityCatalyst = new BlockInfinityCatalyst();
 
     private CropsNHExtBlocks() {}
 
     public static void init() {
-        blockInfinityCatalyst = new BlockInfinityCatalyst();
-        GameRegistry.registerBlock(blockInfinityCatalyst, "blockInfinityCatalyst");
+        GameRegistry.registerBlock(blockInfinityCatalyst, BlockInfinityCatalyst.NAME);
     }
 }

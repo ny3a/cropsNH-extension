@@ -5,9 +5,25 @@ plugins {
 version = modVersion
 java.toolchain.vendor.unset()
 
+// RFG selects separate JDKs for Minecraft sources by default. Use the mod's JDK for all build steps.
+minecraft.jvmLanguageVersion = java.toolchain.languageVersion
+def buildLauncher = javaToolchains.launcherFor(java.toolchain)
+tasks.named('decompileSrgJar') {
+    java17Launcher = buildLauncher
+}
+tasks.named('applyJST') {
+    javaLauncher = buildLauncher
+}
+// Forge 1.7.10 needs the Java 8 API (including Pack200) when compiled with JDK 25.
+tasks.named('compilePatchedMcJava') {
+    options.release = 8
+}
+
 dependencies {
     // The late mixin targets only CropsNH code and needs no Minecraft remapping.
     compileOnly(mixinProviderSpec) { transitive = false }
-    implementation rfg.deobf('com.github.GTNewHorizons:CropsNH:2.0.142:dev')
-    implementation rfg.deobf('com.github.GTNewHorizons:GT5-Unofficial:5.09.54.277:dev')
+    // GTNH 2.9.3 supplies the mods at runtime. Their published POMs target different pack revisions.
+    implementation('com.github.GTNewHorizons:CropsNH:2.0.143:dev') { transitive = false }
+    implementation('com.github.GTNewHorizons:GT5-Unofficial:5.09.54.279:dev') { transitive = false }
+    implementation('com.github.GTNewHorizons:GTNHLib:0.11.60:dev') { transitive = false }
 }

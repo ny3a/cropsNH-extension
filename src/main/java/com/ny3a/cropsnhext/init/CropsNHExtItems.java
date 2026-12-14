@@ -1,42 +1,34 @@
 package com.ny3a.cropsnhext.init;
 
+import java.util.EnumMap;
+
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
 
 import com.ny3a.cropsnhext.CropsNHExt;
+import com.ny3a.cropsnhext.crops.CropType;
 
 import cpw.mods.fml.common.registry.GameRegistry;
 
-/**
- * Registers the intermediate "flower" items dropped by the addon crops.
- */
-public class CropsNHExtItems {
+public final class CropsNHExtItems {
 
-    public static Item flowerNeutronium;
-    public static Item flowerCosmicNeutronium;
-    public static Item flowerInfinity;
-    public static Item flowerInfinityCatalyst;
-    public static Item flowerDraconium;
-    public static Item flowerAwakenedDraconium;
-    public static Item flowerBedrockium;
+    private static final EnumMap<CropType, Item> FLOWERS = new EnumMap<>(CropType.class);
 
     private CropsNHExtItems() {}
 
     public static void init() {
-        flowerNeutronium = register("flowerNeutronium");
-        flowerCosmicNeutronium = register("flowerCosmicNeutronium");
-        flowerInfinity = register("flowerInfinity");
-        flowerInfinityCatalyst = register("flowerInfinityCatalyst");
-        flowerDraconium = register("flowerDraconium");
-        flowerAwakenedDraconium = register("flowerAwakenedDraconium");
-        flowerBedrockium = register("flowerBedrockium");
+        for (CropType crop : CropType.values()) {
+            String name = "flower" + Character.toUpperCase(crop.id.charAt(0)) + crop.id.substring(1);
+            Item flower = new Item().setUnlocalizedName(CropsNHExt.MODID + "." + name)
+                .setTextureName(CropsNHExt.MODID + ":" + name)
+                .setCreativeTab(CreativeTabs.tabMaterials);
+            GameRegistry.registerItem(flower, name);
+            FLOWERS.put(crop, flower);
+        }
     }
 
-    private static Item register(String name) {
-        Item item = new Item().setUnlocalizedName(CropsNHExt.MODID + "." + name)
-            .setTextureName(CropsNHExt.MODID + ":" + name)
-            .setCreativeTab(CreativeTabs.tabMaterials);
-        GameRegistry.registerItem(item, name);
-        return item;
+    public static ItemStack flowers(CropType crop, int count) {
+        return new ItemStack(FLOWERS.get(crop), count);
     }
 }

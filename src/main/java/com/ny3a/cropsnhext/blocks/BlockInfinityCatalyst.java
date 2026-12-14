@@ -12,10 +12,12 @@ import com.ny3a.cropsnhext.CropsNHExt;
  */
 public class BlockInfinityCatalyst extends Block {
 
+    static final String NAME = "blockInfinityCatalyst";
+
     public BlockInfinityCatalyst() {
         super(Material.iron);
-        this.setBlockName(CropsNHExt.MODID + ".blockInfinityCatalyst");
-        this.setBlockTextureName(CropsNHExt.MODID + ":blockInfinityCatalyst");
+        this.setBlockName(CropsNHExt.MODID + "." + NAME);
+        this.setBlockTextureName(CropsNHExt.MODID + ":" + NAME);
         this.setHardness(50.0F);
         this.setResistance(6000.0F);
         this.setHarvestLevel("pickaxe", 4);
